@@ -203,7 +203,7 @@ export function WhatWeOffer() {
                     transition={{ delay: 1.0, type: "spring" }}
                     className="bg-[#1e3b2b] text-[#1a1a2e] p-[10px_14px] rounded-[16px] rounded-br-[4px] border border-[#2a5c41] max-w-[200px] font-['Poppins'] text-[12px] group-hover:-translate-y-1 group-hover:shadow-[0_10px_20px_rgba(37,211,102,0.15)] transition-all duration-500"
                   >
-                    Yes! We can set up an AI chatbot to handle 80% of your queries. ⚡
+                    Yes! We can set up an AI assistant to answer your common questions. ⚡
                   </motion.div>
                   <motion.div 
                     initial={{ scale: 0 }}
@@ -260,9 +260,9 @@ export function WhatWeOffer() {
               <div className="relative h-[220px] flex items-center justify-between px-[20px]">
                 <div className="flex flex-col gap-[12px] w-[60%] relative z-10">
                   {[
-                    { name: "Emma, RetailSync", time: "09:45 PM", text: "We're looking to automate inventory updates. Can you help?", bg: "bg-gradient-to-r from-[#173a26] to-[#132a1d]", border: "border-[#1e4a31]" },
-                    { name: "Liam, FinEdge Analytics", time: "12:45 AM", text: "How does your AI handle financial data processing?", bg: "bg-[#1a1a1a]", border: "border-[#262626]" },
-                    { name: "Olivia, GreenTech Solutions", time: "02:45 AM", text: "Looking for AI automation to streamline customer inquiries. Can we discuss?", bg: "bg-[#1a1a1a]", border: "border-[#262626]" }
+                    { name: "Sample: a shop", time: "09:45 PM", text: "We're looking to automate inventory updates. Can you help?", bg: "bg-gradient-to-r from-[#173a26] to-[#132a1d]", border: "border-[#1e4a31]" },
+                    { name: "Sample: a finance team", time: "12:45 AM", text: "How does your AI handle financial data processing?", bg: "bg-[#1a1a1a]", border: "border-[#262626]" },
+                    { name: "Sample: a support team", time: "02:45 AM", text: "Looking for AI automation to streamline customer inquiries. Can we discuss?", bg: "bg-[#1a1a1a]", border: "border-[#262626]" }
                   ].map((msg, i) => (
                     <motion.div 
                       key={i} 

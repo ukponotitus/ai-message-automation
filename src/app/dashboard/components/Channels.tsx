@@ -10,6 +10,9 @@ const channelMeta: Record<string, { name: string; color: string; bg: string }> =
   telegram: { name: "Telegram", color: "#26A5E4", bg: "#f0f9ff" },
 };
 
+// Only WhatsApp works today. Add a channel here when it is ready.
+const ready = ["whatsapp"];
+
 export function Channels() {
   const [channels, setChannels] = useState<ChannelConnection[]>([]);
   const [loading, setLoading] = useState(true);
@@ -116,6 +119,10 @@ export function Channels() {
                 >
                   <XCircle size={16} /> Disconnect
                 </button>
+              ) : !ready.includes(key) ? (
+                <p className="text-center px-4 py-2 rounded-xl text-sm bg-gray-100 text-[#6b7280]" style={{ fontFamily: "'Inter', sans-serif" }}>
+                  Coming soon
+                </p>
               ) : (
                 <button
                   onClick={() => openConnectModal(key)}

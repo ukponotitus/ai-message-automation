@@ -111,9 +111,9 @@ function IllustrationStep2() {
 
 function IllustrationStep3() {
   const stats = [
-    { label: "Leads handled", value: "1,284", change: "+38%", color: "#37b24d" },
-    { label: "Avg response", value: "1.4s", change: "24/7", color: "#37b24d" },
-    { label: "Resolved auto", value: "91%", change: "+12%", color: "#37b24d" },
+    { label: "Asked about delivery", value: "Question", change: "Answered", color: "#37b24d" },
+    { label: "Sent a first message", value: "New contact", change: "Saved", color: "#37b24d" },
+    { label: "Wants a person", value: "Request", change: "To your team", color: "#37b24d" },
   ];
 
   return (
@@ -189,7 +189,7 @@ const steps = [
   {
     num: "3",
     title: "Watch It Work",
-    desc: "Sit back while leads are captured, support tickets handled, and campaigns sent — all automatically, 24/7.",
+    desc: "Common questions get answers, new contacts are saved, and your team sees every chat in one inbox.",
     Illustration: IllustrationStep3,
     icon: (
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none">

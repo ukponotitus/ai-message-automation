@@ -18,6 +18,7 @@ interface Plan {
   features: string[];
   cta: string;
   highlight: boolean;
+  comingSoon?: boolean;
   channels: number;
   channelList: string[];
   users: number;
@@ -36,7 +37,7 @@ const plans: Plan[] = [
     contactsLabel: "Active Contacts per month",
     desc: "Explore basic automation for free",
     features: [
-      "Connect any 1 channels",
+      "WhatsApp",
       "Basic automations (up to 2 active automations)",
       "1 user",
       "Basic unified Inbox",
@@ -45,12 +46,13 @@ const plans: Plan[] = [
     cta: "Start for free",
     highlight: false,
     channels: 1,
-    channelList: ["instagram", "tiktok", "messenger", "telegram"],
+    channelList: ["whatsapp", "instagram", "tiktok", "messenger", "telegram"],
     users: 1,
     automateNGBranding: true,
   },
   {
     name: "Essential",
+    comingSoon: true,
     monthlyPrice: "$17",
     annualPrice: "$14",
     monthlyLabel: "/mo",
@@ -60,7 +62,7 @@ const plans: Plan[] = [
     tag: "",
     desc: "For creators and growing brands",
     features: [
-      "Connect any 2 channels",
+      "Two channels",
       "Unlimited custom automations",
       "2 users",
       "Basic Inbox + organization & reminders",
@@ -81,10 +83,10 @@ const plans: Plan[] = [
     annualLabel: "/mo, billed annually",
     contacts: "2500",
     contactsLabel: "Active Contacts per month",
-    tag: "Most Popular",
+    tag: "Recommended",
     desc: "For scaling creators and growing businesses",
     features: [
-      "Connect any 3 channels",
+      "WhatsApp now, more channels when they open",
       "Advanced automations, broadcasts, and AI-powered convos",
       "3 users",
       "Custom Inbox labels & rules",
@@ -95,7 +97,7 @@ const plans: Plan[] = [
     cta: "Get started",
     highlight: true,
     channels: 3,
-    channelList: ["instagram", "tiktok", "messenger", "sms", "telegram", "whatsapp"],
+    channelList: ["whatsapp", "instagram", "tiktok", "messenger", "sms", "telegram"],
     users: 3,
     ai: true,
   },
@@ -110,7 +112,7 @@ const plans: Plan[] = [
     tag: "",
     desc: "For scaling businesses and high-growth creators",
     features: [
-      "Unlimited channels",
+      "WhatsApp now, every new channel when it opens",
       "Advanced automations, broadcasts, and AI-powered convos",
       "5 users",
       "Shared team Inbox & assignments",
@@ -121,7 +123,7 @@ const plans: Plan[] = [
     cta: "Get started",
     highlight: false,
     channels: 0,
-    channelList: ["instagram", "tiktok", "messenger", "sms", "telegram", "whatsapp"],
+    channelList: ["whatsapp", "instagram", "tiktok", "messenger", "sms", "telegram"],
     users: 5,
     ai: true,
   },
@@ -136,7 +138,7 @@ const plans: Plan[] = [
     tag: "",
     desc: "For teams and high-volume operators",
     features: [
-      "Unlimited channels",
+      "WhatsApp now, every new channel when it opens",
       "Advanced automations, broadcasts, and AI-powered convos",
       "10 users",
       "Shared team Inbox & assignments",
@@ -147,7 +149,7 @@ const plans: Plan[] = [
     cta: "Get started",
     highlight: false,
     channels: 0,
-    channelList: ["instagram", "tiktok", "messenger", "sms", "telegram", "whatsapp"],
+    channelList: ["whatsapp", "instagram", "tiktok", "messenger", "sms", "telegram"],
     users: 10,
     ai: true,
   },
@@ -169,6 +171,7 @@ export function Pricing() {
   const navigate = useNavigate();
 
   const handleCta = async (plan: Plan) => {
+    if (plan.comingSoon) return;
     if (plan.name === "Free") {
       navigate(user ? "/dashboard" : "/signUp");
       return;
@@ -314,13 +317,13 @@ const isCurrentPlan = currentPlan !== null && currentPlan === plan.name.toLowerC
                   {plan.channels > 0 && (
                     <div>
                       <p className="text-[#9ca3af] text-xs mb-1" style={{ fontFamily: "'Inter', sans-serif" }}>
-                        Connect any {plan.channels} channels
+                        {plan.comingSoon ? "Channels coming soon" : "WhatsApp now, others coming soon"}
                       </p>
                       <div className="flex gap-1.5">
                         {plan.channelList.slice(0, 6).map((ch) => (
-                          <div key={ch} className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center" title={ch}>
+                          <div key={ch} className={`w-6 h-6 rounded-full flex items-center justify-center ${ch === "whatsapp" ? "bg-[#37b24d]/15" : "bg-gray-100 opacity-40"}`} title={ch === "whatsapp" ? "WhatsApp" : `${ch}, coming soon`}>
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none">
-                              <path d={channelIcons[ch] || ""} fill="#6b7280" />
+                              <path d={channelIcons[ch] || ""} fill={ch === "whatsapp" ? "#37b24d" : "#6b7280"} />
                             </svg>
                           </div>
                         ))}
@@ -343,8 +346,8 @@ const isCurrentPlan = currentPlan !== null && currentPlan === plan.name.toLowerC
 
                   <motion.button
                     onClick={() => handleCta(plan)}
-                    disabled={isLoading || isCurrentPlan}
-                    whileHover={{ scale: isLoading || isCurrentPlan ? 1 : 1.03 }}
+                    disabled={isLoading || isCurrentPlan || plan.comingSoon}
+                    whileHover={{ scale: isLoading || isCurrentPlan || plan.comingSoon ? 1 : 1.03 }}
                     whileTap={{ scale: 0.97 }}
                     className="relative flex items-center justify-center gap-2 py-3 rounded-[12px] text-sm mt-auto font-semibold"
                     style={{
@@ -352,12 +355,12 @@ const isCurrentPlan = currentPlan !== null && currentPlan === plan.name.toLowerC
                       background: isCurrentPlan ? "#e2e8f0" : plan.highlight ? "#37b24d" : "#f3f4f6",
                       border: isCurrentPlan ? "1.5px solid #cbd5e1" : plan.highlight ? "none" : "1.5px solid #e2e8f0",
                       color: isCurrentPlan ? "#94a3b8" : plan.highlight ? "white" : "#1a1a2e",
-                      cursor: isLoading || isCurrentPlan ? "not-allowed" : "pointer",
+                      cursor: isLoading || isCurrentPlan || plan.comingSoon ? "not-allowed" : "pointer",
                     }}
                   >
                     {plan.highlight && <span className="absolute inset-0 rounded-[12px] border-t border-[#69db7c] pointer-events-none" />}
                     {isLoading ? <Loader2 size={16} className="animate-spin" /> : null}
-                    {isCurrentPlan ? "Current Plan" : (user ? plan.cta : "Get started")}
+                    {isCurrentPlan ? "Current Plan" : plan.comingSoon ? "Coming soon" : (user ? plan.cta : "Get started")}
                   </motion.button>
                 </div>
               </motion.article>
@@ -373,7 +376,7 @@ const isCurrentPlan = currentPlan !== null && currentPlan === plan.name.toLowerC
           className="text-center mt-8 text-[#9ca3af] text-xs"
           style={{ fontFamily: "'Inter', sans-serif" }}
         >
-          All plans include a free 7-day trial. Cancel any time.
+          You can start with the Free plan. Cancel any time.
         </motion.p>
       </div>
     </section>

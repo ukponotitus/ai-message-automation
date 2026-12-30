@@ -5,10 +5,10 @@ const columns = [
   {
     heading: "Product",
     links: [
-      { label: "Instagram", href: "/product/instagram" },
+      { label: "Instagram (coming soon)", href: "/product/instagram" },
       { label: "WhatsApp", href: "/product/whatsapp" },
-      { label: "Messenger", href: "/product/messenger" },
-      { label: "TikTok", href: "/product/tiktok" },
+      { label: "Messenger (coming soon)", href: "/product/messenger" },
+      { label: "TikTok (coming soon)", href: "/product/tiktok" },
       { label: "AI Engine", href: "/product/ai" },
       { label: "Pricing", href: "/pricing" },
     ],

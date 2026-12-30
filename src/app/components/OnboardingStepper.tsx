@@ -48,10 +48,10 @@ export function OnboardingStepper() {
   const canProceed = () => {
     if (currentStep === 1) return businessName.trim().length > 0 && industry.trim().length > 0;
     if (currentStep === 2) {
-      const hasChannels = selectedChannels.length > 0;
-      if (!selectedChannels.includes("whatsapp")) return hasChannels;
+      // A channel can be connected later from the dashboard.
+      if (!selectedChannels.includes("whatsapp")) return true;
       const hasWhatsAppCreds = whatsappPhoneNumberId.trim().length > 0 && whatsappAccessToken.trim().length > 0;
-      return hasChannels && hasWhatsAppCreds;
+      return hasWhatsAppCreds;
     }
     if (currentStep === 3) return faqs.trim().length > 0;
     return false;
@@ -211,7 +211,7 @@ export function OnboardingStepper() {
             <div className="space-y-4">
               <div className="text-center mb-4">
                 <h2 className="text-[#1a1a2e] text-lg font-bold" style={{ fontFamily: "'Syne', sans-serif" }}>Choose Your Channels</h2>
-                <p className="text-[#6b7280] text-xs mt-1" style={{ fontFamily: "'Inter', sans-serif" }}>Select the channels you want to connect</p>
+                <p className="text-[#6b7280] text-xs mt-1" style={{ fontFamily: "'Inter', sans-serif" }}>Connect WhatsApp now, or skip this and do it later</p>
               </div>
               <ChannelSelector
                 selected={selectedChannels}

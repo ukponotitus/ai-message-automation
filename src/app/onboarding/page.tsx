@@ -13,7 +13,7 @@ export function Onboarding() {
             Set Up Your Business
           </h1>
           <p className="text-[#888] text-sm mt-2" style={{ fontFamily: "'Inter', sans-serif" }}>
-            Get your AI agent ready in under 3 minutes
+            Set up your AI agent step by step
           </p>
         </div>
 

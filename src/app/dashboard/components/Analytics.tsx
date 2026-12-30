@@ -23,6 +23,9 @@ export function Analytics() {
         <p className="text-[#6b7280] text-sm mt-1" style={{ fontFamily: "'Inter', sans-serif" }}>
           Performance metrics and insights for your business.
         </p>
+        <p className="text-[#1a1a2e] text-sm mt-4 px-4 py-3 rounded-xl bg-[#fffbeb] border border-[#f59e0b]/40" style={{ fontFamily: "'Inter', sans-serif" }}>
+          <strong>Sample numbers.</strong> This page is a preview. It does not show your own results yet.
+        </p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">

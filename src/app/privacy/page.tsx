@@ -20,7 +20,7 @@ const sections = [
       </svg>
     ),
     title: "How we use your data",
-    body: "Messages are processed by an AI system to generate contextual, accurate replies. We do not sell, rent, or share your personal data with any third parties under any circumstances.",
+    body: "Messages are processed by an AI system to generate contextual, accurate replies. We do not sell or rent your personal data. To run the service, messages pass through companies that work for us: WhatsApp (Meta), Twilio for message delivery, Groq for AI replies and Resend for email.",
   },
   {
     icon: (

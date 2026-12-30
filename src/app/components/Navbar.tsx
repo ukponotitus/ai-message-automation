@@ -12,10 +12,10 @@ const publicNavConfig: (
     label: "Products",
     type: "dropdown",
     links: [
-      { label: "Instagram Automation", href: "/product/instagram" },
+      { label: "Instagram (coming soon)", href: "/product/instagram" },
       { label: "WhatsApp Automation", href: "/product/whatsapp" },
-      { label: "Messenger Automation", href: "/product/messenger" },
-      { label: "TikTok Automation", href: "/product/tiktok" },
+      { label: "Messenger (coming soon)", href: "/product/messenger" },
+      { label: "TikTok (coming soon)", href: "/product/tiktok" },
       { label: "AI Engine", href: "/product/ai" },
     ],
   },
@@ -396,7 +396,7 @@ export function Navbar() {
                 </button>
               ) : (
                 <a
-                  href="/auth?redirect=/onboarding"
+                  href="/signIn?redirect=/onboarding"
                   className="flex items-center justify-center gap-2 bg-[#37b24d] text-white py-3 rounded-[14px] font-semibold mt-2"
                   style={{ fontFamily: "'Inter', sans-serif" }}
                 >

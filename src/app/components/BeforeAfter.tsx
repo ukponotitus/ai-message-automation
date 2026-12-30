@@ -17,8 +17,8 @@ const after = {
   items: [
     "Smart replies handle FAQs instantly.",
     "Organized, tagged leads queued up.",
-    "Sales going off 24/7 on autopilot.",
-    "Every interaction converts automatically.",
+    "Questions answered at any hour.",
+    "Every new contact saved in one list.",
   ],
 };
 

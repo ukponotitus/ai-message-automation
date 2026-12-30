@@ -107,21 +107,24 @@ const productPages = [
     features: [
       {
         title: "Natural conversations",
-        desc: "AI that sounds human, knows your products, and never misses a detail.",
+        desc: "Replies in simple language, using the answers you give it about your products.",
       },
       {
         title: "Smart lead qualification",
         desc: "Identify high-intent prospects and route them to your team at the right moment.",
       },
       {
-        title: "Learning over time",
-        desc: "The more conversations you have, the smarter your AI gets.",
+        title: "You control the answers",
+        desc: "Add or change what the assistant knows at any time.",
       },
     ],
     channelColor: "#37b24d",
     channelLabel: "AI-Powered",
   },
 ];
+
+// These channels are not built yet. Remove one from the list when it works.
+const comingSoon = ["instagram", "messenger", "tiktok"];
 
 export function ProductPage({ productId }: { productId: string }) {
   const page = productPages.find((p) => p.id === productId);
@@ -136,6 +139,9 @@ export function ProductPage({ productId }: { productId: string }) {
       </div>
     );
   }
+
+  const soon = comingSoon.includes(page.id);
+  const tellMe = `https://wa.me/2348121676394?text=${encodeURIComponent(`Hello, please tell me when ${page.title} is ready.`)}`;
 
   return (
     <div className="min-h-screen bg-white pt-[120px] pb-28 overflow-hidden">
@@ -175,13 +181,18 @@ export function ProductPage({ productId }: { productId: string }) {
             <p className="text-[#4b5563] text-lg leading-relaxed mb-8 max-w-[520px]" style={{ fontFamily: "'Inter', sans-serif" }}>
               {page.description}
             </p>
+            {soon && (
+              <p className="text-[#1a1a2e] bg-[#f0fdf4] border border-[#37b24d]/30 rounded-2xl px-5 py-4 mb-8 max-w-[520px]" style={{ fontFamily: "'Inter', sans-serif" }}>
+                <strong>Coming soon.</strong> This page shows what we are building. AutomateNG works on WhatsApp today.
+              </p>
+            )}
             <div className="flex gap-3">
               <a
-                href="/signIn"
+                href={soon ? tellMe : "/signIn"}
                 className="inline-flex items-center gap-2 bg-[#37b24d] text-white px-6 py-3 rounded-2xl font-semibold hover:bg-[#2b8a3e] transition-colors"
                 style={{ fontFamily: "'Inter', sans-serif" }}
               >
-                Get Started Free
+                {soon ? "Tell me when it is ready" : "Get Started Free"}
               </a>
               <a
                 href="https://wa.me/2348121676394"
@@ -237,7 +248,7 @@ export function ProductPage({ productId }: { productId: string }) {
               FEATURES
             </p>
             <h2 className="text-[#1a1a2e] text-[clamp(1.8rem,3.5vw,2.8rem)] font-bold tracking-[-0.03em]" style={{ fontFamily: "'Syne', sans-serif" }}>
-              Everything you need to grow
+              {soon ? "What we are building" : "Everything you need to grow"}
             </h2>
           </div>
           <div className="grid md:grid-cols-3 gap-6">
@@ -272,18 +283,18 @@ export function ProductPage({ productId }: { productId: string }) {
             GET STARTED
           </p>
           <h2 className="text-[#1a1a2e] text-[clamp(1.6rem,3vw,2.4rem)] font-bold tracking-[-0.03em] mb-4" style={{ fontFamily: "'Syne', sans-serif" }}>
-            Ready to automate your {page.id === "ai" ? "business" : page.id}?
+            {soon ? "Start with WhatsApp today" : `Ready to automate your ${page.id === "ai" ? "business" : "WhatsApp"}?`}
           </h2>
           <p className="text-[#4b5563] max-w-[480px] mx-auto mb-8" style={{ fontFamily: "'Inter', sans-serif" }}>
-            Join 50+ Nigerian businesses already using AutomateNG to save time, close more deals, and never miss a message.
+            Start with the Free plan, or talk to us about what your business needs.
           </p>
           <div className="flex gap-3 justify-center">
             <a
-              href="/auth?redirect=/onboarding"
+              href="/signIn?redirect=/onboarding"
               className="inline-flex items-center gap-2 bg-[#37b24d] text-white px-6 py-3 rounded-2xl font-semibold hover:bg-[#2b8a3e] transition-colors"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
-              Start Free Trial
+              Start free
             </a>
             <a
               href="/pricing"

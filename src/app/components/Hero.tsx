@@ -197,9 +197,9 @@ export function Hero() {
     className="flex-1 flex items-end justify-end mt-10  "
   >
     {[
-      { icon: "🏢", label: "50+ Nigerian businesses" },
-      { icon: "⚡", label: "Live in 48 hours" },
-      { icon: "🔒", label: "100% private & secure" },
+      { icon: "🏢", label: "Made for Nigerian businesses" },
+      { icon: "⚡", label: "We help you set it up" },
+      { icon: "👤", label: "Your team can join any chat" },
     ].map((b) => (
       <div
         key={b.label}

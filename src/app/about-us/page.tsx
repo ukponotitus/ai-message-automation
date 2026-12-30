@@ -137,7 +137,7 @@ export function AboutPage() {
                 {[
                   "Nigerian businesses were losing hours every day to repetitive WhatsApp messages — answering the same questions, chasing leads, following up manually.",
                   "So we asked: what if WhatsApp could work for you while you sleep? What if AI could handle the noise — without replacing the human touch your customers expect?",
-                  "That's how we started. Not as a flashy tech product, but as a quiet force behind Lagos businesses that want to move faster, close more deals, and never miss a message again.",
+                  "That's why we are building AutomateNG: a simple way for a business to answer common questions, save every contact and let the team step in when a customer needs a person.",
                 ].map((para, i) => (
                   <p key={i} className="text-[#6b7280] leading-[1.7]" style={{ fontFamily: "'Poppins',sans-serif", fontWeight: 400, fontSize: "0.97rem", letterSpacing: "-0.02em" }}>
                     {para}
@@ -152,7 +152,7 @@ export function AboutPage() {
               <div className="rounded-[20px] overflow-hidden aspect-[4/3] shadow-sm">
                 <img
                   src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrCuT4zKRhi1U4Js__0rvwDh9qPuSl3XpOBQ&s"
-                  alt="Team at work"
+                  alt=""
                   className="w-full h-full object-cover grayscale opacity-60"
                 />
               </div>
@@ -234,7 +234,7 @@ export function AboutPage() {
               You don't need more people.<br />You need better systems.
             </h2>
             <p className="text-[#6b7280] max-w-[460px]" style={{ fontFamily: "'Poppins',sans-serif", fontWeight: 400, fontSize: "0.97rem" }}>
-              Let's build your WhatsApp automation. 50+ Nigerian businesses already have.
+              Let's build your WhatsApp automation.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 relative z-10">
               <motion.a

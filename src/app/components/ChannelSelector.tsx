@@ -16,6 +16,9 @@ const channels: Channel[] = [
   { id: "sms", name: "SMS", icon: "M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z", color: "#FF6B35" },
 ];
 
+// Only WhatsApp works today. Add a channel here when it is ready.
+const ready = ["whatsapp"];
+
 interface ChannelSelectorProps {
   selected: string[];
   onChange: (channels: string[]) => void;
@@ -24,6 +27,7 @@ interface ChannelSelectorProps {
 
 export function ChannelSelector({ selected, onChange, max }: ChannelSelectorProps) {
   const toggle = (id: string) => {
+    if (!ready.includes(id)) return;
     if (selected.includes(id)) {
       onChange(selected.filter((s) => s !== id));
     } else {
@@ -36,11 +40,12 @@ export function ChannelSelector({ selected, onChange, max }: ChannelSelectorProp
     <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
       {channels.map((ch) => {
         const isSelected = selected.includes(ch.id);
-        const disabled = !isSelected && max ? selected.length >= max : false;
+        const disabled = !ready.includes(ch.id) || (!isSelected && max ? selected.length >= max : false);
         return (
           <motion.button
             key={ch.id}
             type="button"
+            disabled={disabled}
             onClick={() => toggle(ch.id)}
             whileHover={!disabled ? { scale: 1.05 } : {}}
             whileTap={!disabled ? { scale: 0.95 } : {}}
@@ -65,6 +70,7 @@ export function ChannelSelector({ selected, onChange, max }: ChannelSelectorProp
             <span className="text-[#6b7280] text-xs" style={{ fontFamily: "'Inter', sans-serif" }}>
               {ch.name}
             </span>
+            {!ready.includes(ch.id) && <span className="text-[#6b7280] text-[10px]">Coming soon</span>}
           </motion.button>
         );
       })}

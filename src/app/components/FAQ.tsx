@@ -3,13 +3,13 @@ import { motion, useInView, AnimatePresence } from "motion/react";
 import { Plus, Minus, MessageCircle } from "lucide-react";
 
 const faqs = [
-  { q: "What is WhatsApp Business API and why do I need it?", a: "The WhatsApp Business API is the official, scalable version of WhatsApp for businesses. Unlike the free app, it allows you to automate messages, integrate with CRM systems, send bulk broadcasts, and handle thousands of conversations simultaneously." },
-  { q: "How long does setup take?", a: "Most clients are fully up and running within 5–10 business days. This includes API account verification, bot setup, integrations, and a training session for your team." },
+  { q: "What is WhatsApp Business API and why do I need it?", a: "It is the official way for a business to connect WhatsApp to other software. The free WhatsApp Business app is made for a person to type replies. The API lets a system like AutomateNG reply, save contacts and send messages to many customers." },
+  { q: "How long does setup take?", a: "We plan for about 3 weeks. This covers your WhatsApp Business approval, the assistant’s answers, testing and a lesson for your team. The approval is done by outside companies, so it can take longer." },
   { q: "Do I need technical knowledge to use the system?", a: "Not at all. We handle all the technical work — API setup, workflow design, integrations, and testing. Once live, your team manages conversations through a simple dashboard." },
-  { q: "Will my customers know they're talking to a bot?", a: "Our AI bots are designed to sound natural and conversational. You can also configure them to hand off to a human agent for complex issues, which actually improves the overall customer experience." },
-  { q: "What tools and CRMs can you integrate with?", a: "We integrate with HubSpot, Zoho CRM, Salesforce, Google Sheets, Paystack, Flutterwave, Shopify, WooCommerce, Calendly, and hundreds more via Zapier or custom API connections." },
-  { q: "Is my business data safe?", a: "Yes. All communications run through Meta's official WhatsApp Business Platform, which is end-to-end encrypted. Our setups are compliant with NDPR (Nigeria Data Protection Regulation) guidelines." },
-  { q: "What happens if something breaks after setup?", a: "Every plan includes ongoing support. If anything stops working you contact us on WhatsApp and we respond immediately. Growth and Scale plans include SLA-backed response times." },
+  { q: "Will my customers know they're talking to a bot?", a: "We suggest that you tell them. The assistant answers in simple language, and your team can read every chat and reply from the inbox." },
+  { q: "What tools and CRMs can you integrate with?", a: "Today AutomateNG works with WhatsApp and email. If you need another tool, such as a CRM or a spreadsheet, tell us which one. We will check if we can connect it and give you a price first." },
+  { q: "Is my business data safe?", a: "Only people you add to your business can open your inbox. To work, your messages pass through WhatsApp, our message delivery company and our AI company. Our privacy page explains what we collect and how to ask us to delete it." },
+  { q: "What happens if something breaks after setup?", a: "Message us on WhatsApp from Monday to Saturday, 9am to 6pm, and we will look into it. The support you get depends on your plan." },
   { q: "Can I upgrade or change my plan later?", a: "Absolutely. You can upgrade at any time as your business grows. There are no long-term contracts — we operate month-to-month with no penalty for changes." },
 ];
 

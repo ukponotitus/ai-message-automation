@@ -1,21 +1,14 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
-const tabs = [
-  { label: "Say hi to new followers" },
-  { label: "Send welcome messages" },
-  { label: "Automate FAQs" },
-  { label: "Auto-DM & capture leads" },
-  { label: "Run giveaways" },
-];
-
 const descriptions: Record<string, string> = {
-  "Say hi to new followers": "Automatically DM new followers — say hi, share a freebie, or make an offer. Turn followers into fans, and fans into customers.",
-  "Send welcome messages": "Greet every new contact with a personalized welcome flow. Set the tone, share what you offer, and start the conversation right.",
-  "Automate FAQs": "Let your AI handle the top 20 questions your business gets every day. Instant answers, zero effort, happy customers.",
-  "Auto-DM & capture leads": "Auto-DM people who comment, capture emails and phone numbers straight from the conversation. Build your list on autopilot.",
-  "Run giveaways": "Launch engagement giveaways that drive comments, shares, and new followers. Automatically pick winners and notify them via DM.",
+  "Answer common questions": "Write the questions your customers ask most and the right answers. The assistant uses them to reply on WhatsApp.",
+  "Reply to a keyword": "Choose a word, such as “price”, and the exact message to send when a customer writes it.",
+  "Save new contacts": "Everyone who writes to you is saved in one list, with their chat, so your team can follow up.",
+  "Send offers and updates": "Send one message to the customers you choose, on WhatsApp or by email.",
+  "Instagram and more": "Coming soon. We are working on Instagram, Messenger and TikTok. WhatsApp works today.",
 };
+const tabs = Object.keys(descriptions).map((label) => ({ label }));
 
 export function UseCaseTabs() {
   const [active, setActive] = useState(tabs[0].label);
