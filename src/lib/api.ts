@@ -28,7 +28,7 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
   const res = await fetch(fullUrl, { ...options, headers });
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: res.statusText }));
-    throw new ApiError(err.detail || "Request failed", res.status);
+    throw new ApiError(err.detail || err.error || "Request failed", res.status);
   }
   if (res.status === 204) return undefined as T;
   return res.json();

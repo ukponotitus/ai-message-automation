@@ -20,6 +20,7 @@ export function Channels() {
   const [phoneNumberId, setPhoneNumberId] = useState("");
   const [accessToken, setAccessToken] = useState("");
   const [connecting, setConnecting] = useState(false);
+  const [problem, setProblem] = useState("");
 
   useEffect(() => {
     api.get<ChannelConnection[]>("/channels/")
@@ -32,10 +33,16 @@ export function Channels() {
     setConnectModal(channelType);
     setPhoneNumberId("");
     setAccessToken("");
+    setProblem("");
   };
 
   const connect = async () => {
     if (!connectModal) return;
+    if (!phoneNumberId.trim() || !accessToken.trim()) {
+      setProblem("Enter both the Phone Number ID and the access token.");
+      return;
+    }
+    setProblem("");
     setConnecting(true);
     try {
       const payload: Record<string, unknown> = { channel: connectModal };
@@ -52,7 +59,8 @@ export function Channels() {
         return [...prev, result];
       });
       setConnectModal(null);
-    } catch {
+    } catch (err) {
+      setProblem(err instanceof Error ? err.message : "Could not connect. Please try again.");
     } finally {
       setConnecting(false);
     }
@@ -200,6 +208,8 @@ export function Channels() {
                 />
               </div>
             </div>
+
+            {problem && <p role="alert" className="text-red-600 text-sm mt-4" style={{ fontFamily: "'Inter', sans-serif" }}>{problem}</p>}
 
             <div className="flex gap-2 mt-6">
               <button

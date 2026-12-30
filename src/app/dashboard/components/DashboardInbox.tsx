@@ -119,7 +119,8 @@ export function DashboardInbox() {
       setMessages((prev) => [...prev, sent]);
       setReply("");
       if (replyRef.current) replyRef.current.style.height = "auto";
-    } catch {
+    } catch (err) {
+      window.alert(err instanceof Error ? err.message : "Your message was not sent.");
     } finally {
       setSending(false);
     }

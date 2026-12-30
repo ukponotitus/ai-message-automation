@@ -28,7 +28,6 @@ const columns = [
     heading: "Company",
     links: [
       { label: "About Us", href: "/about-us" },
-      { label: "Blog", href: "/blog" },
       { label: "Privacy Policy", href: "/privacy" },
     ],
   },
@@ -36,8 +35,7 @@ const columns = [
     heading: "Resources",
     links: [
       { label: "How It Works", href: "/#Howitworks" },
-      { label: "Help Center", href: "https://help.automateNGB.com" },
-      { label: "Community", href: "https://community.automateNG.com/" },
+      { label: "Get help on WhatsApp", href: "https://wa.me/2348121676394?text=Hello%2C%20I%20need%20help%20with%20AutomateNG." },
     ],
   },
 ];

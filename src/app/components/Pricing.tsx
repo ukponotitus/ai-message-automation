@@ -29,8 +29,8 @@ interface Plan {
 const plans: Plan[] = [
   {
     name: "Free",
-    monthlyPrice: "$0",
-    annualPrice: "$0",
+    monthlyPrice: "₦0",
+    annualPrice: "₦0",
     monthlyLabel: "",
     annualLabel: "",
     contacts: "20",
@@ -53,10 +53,10 @@ const plans: Plan[] = [
   {
     name: "Essential",
     comingSoon: true,
-    monthlyPrice: "$17",
-    annualPrice: "$14",
-    monthlyLabel: "/mo",
-    annualLabel: "/mo, billed annually",
+    monthlyPrice: "₦25,000",
+    annualPrice: "₦250,000",
+    monthlyLabel: "/month",
+    annualLabel: "/year",
     contacts: "250",
     contactsLabel: "Active Contacts per month",
     tag: "",
@@ -77,10 +77,10 @@ const plans: Plan[] = [
   },
   {
     name: "Pro",
-    monthlyPrice: "$39",
-    annualPrice: "$29",
-    monthlyLabel: "/mo",
-    annualLabel: "/mo, billed annually",
+    monthlyPrice: "₦55,000",
+    annualPrice: "₦550,000",
+    monthlyLabel: "/month",
+    annualLabel: "/year",
     contacts: "2500",
     contactsLabel: "Active Contacts per month",
     tag: "Recommended",
@@ -103,10 +103,10 @@ const plans: Plan[] = [
   },
   {
     name: "Business",
-    monthlyPrice: "$99",
-    annualPrice: "$69",
-    monthlyLabel: "/mo",
-    annualLabel: "/mo, billed annually",
+    monthlyPrice: "₦140,000",
+    annualPrice: "₦1,400,000",
+    monthlyLabel: "/month",
+    annualLabel: "/year",
     contacts: "7500",
     contactsLabel: "Active Contacts per month",
     tag: "",
@@ -129,10 +129,10 @@ const plans: Plan[] = [
   },
   {
     name: "Advanced",
-    monthlyPrice: "$199",
-    annualPrice: "$139",
-    monthlyLabel: "/mo",
-    annualLabel: "/mo, billed annually",
+    monthlyPrice: "₦280,000",
+    annualPrice: "₦2,800,000",
+    monthlyLabel: "/month",
+    annualLabel: "/year",
     contacts: "25000",
     contactsLabel: "Active Contacts per month",
     tag: "",
@@ -166,6 +166,7 @@ const channelIcons: Record<string, string> = {
 
 export function Pricing() {
   const [annual, setAnnual] = useState(false);
+  const [problem, setProblem] = useState("");
   const [loadingPlan, setLoadingPlan] = useState<string | null>(null);
   const { user, business, subscription } = useAuth();
   const navigate = useNavigate();
@@ -189,6 +190,7 @@ export function Pricing() {
 
     const billingCycle = annual ? "annual" : "monthly";
     setLoadingPlan(plan.name);
+    setProblem("");
 
     try {
       const res = await billingService.initializePayment(
@@ -198,10 +200,7 @@ export function Pricing() {
       );
       window.location.href = res.authorization_url;
     } catch (err: any) {
-      const message = err?.message || "Payment initialization failed";
-      if (message.includes("Plan not found") || message.includes("Invalid plan")) {
-        navigate("/dashboard");
-      }
+      setProblem(`We could not open the payment page. ${err?.message || "Please try again."}`);
     } finally {
       setLoadingPlan(null);
     }
@@ -239,12 +238,12 @@ const currentPlan = user ? (subscription?.plan || "free") : null;
               className={`relative w-12 h-6 rounded-full transition-colors ${annual ? "bg-[#37b24d]" : "bg-gray-300"}`}
             >
               <span
-                className={`absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${annual ? "translate-x-6" : "translate-x-0.5"}`}
+                className={`absolute left-0 top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${annual ? "translate-x-6" : "translate-x-0.5"}`}
               />
             </button>
             <span className={`text-sm ${annual ? "text-[#1a1a2e]" : "text-[#9ca3af]"}`} style={{ fontFamily: "'Inter', sans-serif" }}>
               Annual
-              <span className="ml-1 text-[#37b24d] text-xs font-medium">Save up to 30%</span>
+              <span className="ml-1 text-[#37b24d] text-xs font-medium">2 months free</span>
             </span>
           </div>
         </div>
@@ -299,7 +298,7 @@ const isCurrentPlan = currentPlan !== null && currentPlan === plan.name.toLowerC
 
                   <div>
                     <div className="flex items-end gap-1">
-                      <span className="text-[#1a1a2e]" style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "2rem", letterSpacing: "-0.03em", lineHeight: 1 }}>
+                      <span className="text-[#1a1a2e]" style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "1.55rem", letterSpacing: "-0.03em", lineHeight: 1 }}>
                         {price}
                       </span>
                       {label && (
@@ -367,6 +366,12 @@ const isCurrentPlan = currentPlan !== null && currentPlan === plan.name.toLowerC
             );
           })}
         </div>
+
+        {problem && (
+          <p role="alert" className="text-center mt-8 text-red-600 text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>
+            {problem}
+          </p>
+        )}
 
         <motion.p
           initial={{ opacity: 0 }}

@@ -36,8 +36,7 @@ const publicNavConfig: (
     type: "dropdown",
     links: [
       { label: "How It Works", href: "/#Howitworks" },
-      { label: "Help Center", href: "https://help.automateNGB.com" },
-      { label: "Community", href: "https://community.automateNG.com/" },
+      { label: "Get help on WhatsApp", href: "https://wa.me/2348121676394?text=Hello%2C%20I%20need%20help%20with%20AutomateNG." },
     ],
   },
   { label: "Pricing", type: "link", href: "/pricing" },
@@ -46,7 +45,7 @@ const publicNavConfig: (
 
 const loggedInNavConfig = [
   { label: "Dashboard", type: "link" as const, href: "/dashboard" },
-  { label: "Billing", type: "link" as const, href: "/dashboard/billing" },
+  { label: "Billing", type: "link" as const, href: "/dashboard/settings" },
 ];
 
 function NavDropdown({
@@ -203,7 +202,7 @@ function ProfileDropdown({ close }: { close: () => void }) {
               <Settings size={14} /> Dashboard
             </button>
             <button
-              onClick={() => { navigate("/dashboard/billing"); close(); setOpen(false); }}
+              onClick={() => { navigate("/dashboard/settings"); close(); setOpen(false); }}
               className="w-full text-left px-4 py-2.5 text-sm text-[#4b5563] hover:text-[#37b24d] hover:bg-[#f0fdf4] rounded-xl transition-all flex items-center gap-2"
               style={{ fontFamily: "'Inter', sans-serif" }}
             >
